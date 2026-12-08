@@ -7,9 +7,9 @@
 #include <vector>
 using namespace std;
 
-long long solve(const vector<string>& lines) {
+void solve(const vector<string>& lines) {
     // solution
-    return 0;
+    return; 
 }
 
 
@@ -20,5 +20,5 @@ int main() {
     vector<string> lines;
     for (string line; getline(cin, line);) lines.push_back(line);
 
-    cout << solve(lines) << '\n';
+    solve(lines);
 }
