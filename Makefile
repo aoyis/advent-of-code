@@ -17,6 +17,10 @@ $(BUILD):
 run: $(BUILD)/$(YYYY)/$(DD)
 	./$< < inputs/$(YYYY)/$(DD).txt
 
+# make run_ex YYYY=? DD=?
+run_ex: $(BUILD)/$(YYYY)/$(DD)
+	./$< < inputs/$(YYYY)/$(DD)_example.txt
+
 # make new YYYY=? DD=? (scaffold from the template)
 new:
 	mkdir -p src/$(YYYY) && mkdir -p inputs/$(YYYY)
