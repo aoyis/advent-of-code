@@ -1,14 +1,22 @@
 CXX      := g++
-CXXFLAGS := -std=c++20 -O2 -Wall -Wextra
+CXXFLAGS := -std=c++20 -O2 -Wall -Wextra -I.
 BUILD    := build
 
 YYYY ?=
 DD ?=
 
+UTILS_HPP := $(wildcard utils/*.hpp)
+UTILS_OBJ := $(patsubst %.cpp,$(BUILD)/%.o,$(wildcard utils/*.cpp))
+
 # Build any src/{DD}.cpp into build/{DD}
-$(BUILD)/%: src/%.cpp | $(BUILD)
+$(BUILD)/%: src/%.cpp $(UTILS_OBJ) $(UTILS_HPP)
 	mkdir -p $(@D)
-	$(CXX) $(CXXFLAGS) $< -o $@
+	$(CXX) $(CXXFLAGS) $< $(UTILS_OBJ) -o $@
+
+# Compile each utils/*.cpp once into build/utils/*.o
+$(UTILS_OBJ): $(BUILD)/%.o: %.cpp $(UTILS_HPP)
+	mkdir -p $(@D)
+	$(CXX) $(CXXFLAGS) -c $< -o $@
 
 $(BUILD):
 	mkdir -p $(BUILD)
@@ -30,4 +38,4 @@ new:
 clean:
 	rm -rf $(BUILD)
 
-.PHONY: run example new clean
+.PHONY: run run_ex new clean
