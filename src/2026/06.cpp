@@ -52,7 +52,12 @@ pair<int, int> locate(vector<tuple<int, int, int>> ref_nodes) {
 // Solution for part two from claude
 /*
 Explanation:
-(circle back to this)
+Set up a "fake" coordinate system, and get two adjacent corners to solve for (i, j).
+(Since for (i, j), the distance from these corners are (i + j) and (side - i + j))
+Get node 1 coords, and check if there is any shift between (i, j) and the real coords.
+For 8 orientations (flipping around 3 axes, x = 0, y = 0, and y = x),
+Get node 2 and 3 coords, plus the shift,
+if they are equal to the real coords, you've found the answer!
 */
 pair<int, int> place_on_grid(const map<int, set<int>>& adj, const set<int>& corners,
                              const array<pair<int, int>, 3>& ref, int target) {
