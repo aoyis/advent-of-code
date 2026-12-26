@@ -70,6 +70,6 @@ namespace printer {
     }
 
     // Ops related to strings
-    vector<string> split(const string& str, char delimeter = '-');
+    vector<string> split(const string& str, char delimeter = ' ');
 
 } // namespace utils

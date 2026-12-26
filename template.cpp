@@ -8,6 +8,7 @@
 #include <vector>
 using namespace std;
 
+
 void solve(const vector<string>& lines) {
     // solution
     return; 
